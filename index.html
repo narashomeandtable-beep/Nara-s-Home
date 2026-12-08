@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Nara’s Table · 크리스마스 초대장</title>
+  <meta name="claude:search" content="세로로 스크롤하는 모바일 크리스마스 초대장. 아이보리 종이 위 세리프 타이틀과 전나무 가지, 버건디 리본이 있는 표지 아래로 프로그램, 오시는 길, 드레스 코드, 참가비, 사진 촬영 안내가 이어집니다. 지도 버튼과 계좌번호 복사 버튼이 있습니다." />
   <meta name="description" content="2026년 12월 19일 토요일 오후 8시, Nara’s Home의 첫 테이블에 초대합니다." />
   <meta name="theme-color" content="#f6f0e4" />
 
@@ -69,7 +70,7 @@
     .cover {
       position: relative;
       min-height: 100svh;
-      padding: 28px 22px;
+      padding: max(28px, env(safe-area-inset-top)) 22px 28px;
       display: flex;
     }
     .cover-frame {
