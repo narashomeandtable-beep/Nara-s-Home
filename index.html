@@ -141,7 +141,7 @@
     @keyframes drip { 0%,100% { transform: scaleY(.3); opacity: .2 } 50% { transform: scaleY(1); opacity: .7 } }
 
     /* ── 안내 섹션 ── */
-    main { padding: 8px 30px 40px; }
+    main { padding: 8px 30px 0; }
     section { padding: 52px 0; text-align: center; }
     section + section { border-top: 1px solid var(--line); }
     .label {
@@ -239,7 +239,7 @@
     }
     footer .with-love { font-family: "Bodoni Moda", serif; font-style: italic; font-size: 15px; color: var(--muted); margin-bottom: 10px; }
     .signature-text { font-size: 22px; letter-spacing: 0.04em; }
-    .signature-logo { max-width: 110px; max-height: 70px; opacity: .9; }
+    .signature-logo { display: block; width: 96px; height: auto; margin: 0 auto; opacity: .92; }
 
     /* 복사 완료 알림 */
     .toast {

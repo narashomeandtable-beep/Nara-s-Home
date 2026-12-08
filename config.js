@@ -35,5 +35,5 @@ window.INVITE = {
   // 로고 이미지 경로. 로고 파일을 assets 폴더에 올리고 경로를 적어주세요.
   // 예: logo: "assets/logo.png"
   // 비워두면 'Nara's Home' 글자 서명이 대신 보입니다.
-  logo: "",
+  logo: "assets/logo.png",
 };
