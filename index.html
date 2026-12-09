@@ -215,93 +215,172 @@
     @media (prefers-reduced-motion: reduce) { .sparkle { animation: none; opacity: .7; } }
 
     /* ── 안내 섹션 ── */
-    main { padding: 8px 30px 0; }
-    section { padding: 52px 0; text-align: center; }
-    section + section { border-top: 1px solid var(--line); }
-    .label {
-      font-size: 30px;
-      margin: 0 0 6px;
-      line-height: 1.2;
+    main { padding: 18px 16px 0; position: relative; z-index: 1; }
+    section {
+      position: relative;
+      text-align: center;
+      padding: 44px 22px 46px;
+      background: linear-gradient(180deg, rgba(255, 252, 244, .82), rgba(250, 242, 226, .7));
+      border: 1px solid rgba(168, 135, 79, .55);
+      outline: 1px solid rgba(168, 135, 79, .28);
+      outline-offset: -6px;
+      box-shadow: 0 14px 30px -20px rgba(74, 40, 20, .35);
     }
+    section::before, section::after {
+      content: "";
+      position: absolute;
+      width: 18px; height: 18px;
+      border: 1px solid var(--gold);
+      pointer-events: none;
+    }
+    section::before { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+    section::after { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+
+    .divider { display: flex; justify-content: center; padding: 18px 0; }
+    .divider svg { width: 170px; height: 48px; }
+
+    .icon { width: 60px; height: 60px; color: var(--gold); margin: 0 auto 12px; display: block; overflow: visible; }
+    .steam { animation: steam 3.2s ease-in-out infinite; transform-origin: center bottom; }
+    .steam:nth-of-type(2) { animation-delay: 1.1s; }
+    @keyframes steam { 0% { opacity: 0; transform: translateY(4px) } 40% { opacity: .9 } 100% { opacity: 0; transform: translateY(-6px) } }
+    .flash { animation: twinkle 2.8s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+
+    .label { font-size: 32px; margin: 0; line-height: 1.15; }
     .label-ko {
-      font-size: 13px;
-      letter-spacing: 0.25em;
-      color: var(--muted);
-      margin: 0 0 28px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 13px; letter-spacing: 0.25em; text-indent: .25em; color: var(--muted);
+      margin: 6px 0 28px;
     }
+    .label-ko::before, .label-ko::after { content: ""; width: 26px; height: 1px; background: var(--gold); opacity: .7; }
     p { margin: 0 0 14px; }
     .strong { color: var(--espresso); font-weight: 500; }
     .small { font-size: 15px; color: var(--muted); line-height: 1.8; }
 
+    /* 프로그램 */
     .program-start {
-      display: inline-block;
-      font-weight: 500;
+      display: inline-flex; flex-direction: column; align-items: center;
+      padding: 10px 26px 8px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      margin-bottom: 26px;
       color: var(--espresso);
-      margin-bottom: 20px;
+      background: rgba(255, 248, 232, .8);
     }
-    .program { list-style: none; margin: 0 auto; padding: 0; max-width: 320px; text-align: left; }
-    .program li {
-      position: relative;
-      padding: 12px 0 12px 22px;
-      border-bottom: 1px dashed var(--line);
+    .program-start b { font-family: "Bodoni Moda", serif; font-weight: 400; font-size: 26px; line-height: 1.1; }
+    .program-start span { font-size: 13px; color: var(--muted); }
+    .program { list-style: none; margin: 0 auto; padding: 0 0 0 4px; max-width: 300px; text-align: left; position: relative; }
+    .program::before {
+      content: ""; position: absolute; left: 12px; top: 18px; bottom: 18px; width: 1px;
+      background: linear-gradient(180deg, transparent, var(--gold) 12%, var(--gold) 88%, transparent);
     }
-    .program li:last-child { border-bottom: 0; }
-    .program li::before {
-      content: "";
-      position: absolute;
-      left: 2px; top: 25px;
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--burgundy);
-    }
+    .program li { position: relative; padding: 11px 0 11px 34px; }
+    .program li .dot { position: absolute; left: 1px; top: 15px; width: 24px; height: 24px; }
     .program .t { display: block; font-size: 14px; color: var(--muted); line-height: 1.4; }
 
-    .venue-name { font-size: 26px; margin: 0 0 8px; }
-
+    /* 오시는 길 */
+    .venue-name { font-size: 27px; margin: 0 0 10px; }
     .btn {
-      display: inline-block;
-      margin: 8px 0 4px;
-      padding: 12px 22px;
-      min-width: 220px;
-      font: inherit;
-      font-size: 15px;
-      color: var(--espresso);
-      background: transparent;
-      border: 1px solid var(--espresso);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      margin: 10px 0 4px;
+      padding: 13px 22px;
+      min-width: 230px; min-height: 48px;
+      font: inherit; font-size: 15px;
+      color: #f8efdc;
+      background: linear-gradient(180deg, #4a3427, #33231a);
+      border: 1px solid var(--gold);
+      outline: 1px solid rgba(168, 135, 79, .45);
+      outline-offset: 3px;
       border-radius: 2px;
       text-decoration: none;
       cursor: pointer;
       letter-spacing: 0.02em;
       -webkit-tap-highlight-color: transparent;
+      transition: transform .15s, filter .2s;
+    }
+    .btn svg { width: 16px; height: 16px; color: var(--gold-lt); flex: none; }
+    .btn.ghost { color: var(--espresso); background: rgba(255, 250, 238, .9); outline: 0; }
+    .btn.ghost svg { color: var(--gold); }
+    .btn:active { transform: scale(.97); filter: brightness(1.08); }
+    .parking {
+      margin-top: 28px; padding-top: 24px;
+      border-top: 1px dashed rgba(168, 135, 79, .5);
+    }
+
+    /* 드레스 코드 */
+    .dress-title { font-size: 27px; line-height: 1.3; margin: 0 0 22px; }
+    .dress-title em { font-style: italic; color: var(--burgundy); }
+    .swatches { display: flex; justify-content: center; align-items: flex-end; gap: 18px; margin: 0 0 26px; }
+    .swatch { display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: "Bodoni Moda", serif; font-size: 13px; font-style: italic; color: var(--muted); }
+    .swatch i {
+      display: block; width: 46px; height: 46px; border-radius: 50%;
+      border: 1px solid var(--gold);
+      box-shadow: inset 0 -6px 10px rgba(0,0,0,.18), inset 0 4px 8px rgba(255,255,255,.25), 0 4px 10px -4px rgba(0,0,0,.3);
+      transform: scale(.4); opacity: 0;
+      transition: transform .7s cubic-bezier(.2, 1.4, .4, 1), opacity .5s;
+    }
+    .swatch.black i { background: radial-gradient(circle at 35% 30%, #4a4a4a, #111 70%); }
+    .swatch.white i { background: radial-gradient(circle at 35% 30%, #fff, #ece6da 75%); }
+    .swatch.red i { width: 22px; height: 22px; background: radial-gradient(circle at 35% 30%, #d0404a, #8a1420 75%); }
+    .in .swatch i { transform: none; opacity: 1; }
+    .in .swatch:nth-child(2) i { transition-delay: .15s; }
+    .in .swatch:nth-child(3) i { transition-delay: .45s; }
+
+    /* 참가비 */
+    .ticket {
+      position: relative;
+      margin: 0 auto;
+      max-width: 300px;
+      padding: 22px 18px 18px;
+      background: #fffaf0;
+      border: 1px solid var(--gold);
+      box-shadow: 0 10px 18px -12px rgba(74, 40, 20, .35);
+    }
+    .ticket::before, .ticket::after {
+      content: ""; position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px;
+      border-radius: 50%; background: #fbf4e6; border: 1px solid var(--gold);
+    }
+    .ticket::before { left: -10px; clip-path: inset(0 0 0 50%); }
+    .ticket::after { right: -10px; clip-path: inset(0 50% 0 0); }
+    .fee { margin: 0; color: var(--espresso); }
+    .fee b { font-family: "Bodoni Moda", serif; font-weight: 400; font-size: 40px; line-height: 1.1; }
+    .fee span { font-size: 15px; }
+    .fee-sub { font-size: 14px; color: var(--muted); margin: 2px 0 16px; }
+    .ticket hr { border: 0; border-top: 1px dashed var(--gold); margin: 0 6px 16px; opacity: .8; }
+    .account-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 4px; flex-wrap: wrap; }
+    .account .num { font-size: 18px; color: var(--espresso); letter-spacing: 0.02em; }
+    .copy {
+      font: inherit; font-size: 13px;
+      min-height: 34px; padding: 4px 14px;
+      color: var(--burgundy); background: transparent;
+      border: 1px solid var(--burgundy); border-radius: 999px;
+      cursor: pointer;
       transition: background .2s, color .2s;
     }
-    .btn:active { background: var(--espresso); color: var(--paper); }
-    .parking { margin-top: 30px; }
+    .copy.done { background: var(--burgundy); color: #fff6ea; }
 
-    .dress-title { font-size: 25px; line-height: 1.35; margin: 0 0 22px; }
-    .dress-title em { font-style: italic; color: var(--burgundy); }
+    /* 사진 */
+    .photo-notes { list-style: none; padding: 0; margin: 0 0 18px; text-align: left; }
+    .photo-notes li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px dashed rgba(168, 135, 79, .35); }
+    .photo-notes li:last-child { border-bottom: 0; }
+    .photo-notes li svg { position: absolute; left: 2px; top: 17px; width: 16px; height: 16px; color: var(--gold); }
 
-    .fee { font-size: 20px; color: var(--espresso); margin-bottom: 20px; }
-    .account-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 4px; }
-    .account .num { font-size: 18px; }
-    .account {
-      padding: 16px 14px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+    /* 순서대로 나타나기 */
+    .r { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; transition-delay: calc(var(--i, 0) * 110ms); }
+    .in .r { opacity: 1; transform: none; }
+
+    /* 눈 */
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+    .snow i {
+      position: absolute; top: -12px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, .95), rgba(232, 214, 176, .7) 60%, transparent 72%);
+      box-shadow: 0 0 3px rgba(168, 135, 79, .35);
+      animation: fall linear infinite;
     }
-    .account .num { color: var(--espresso); letter-spacing: 0.02em; }
-    .copy {
-      font: inherit;
-      font-size: 13px;
-      padding: 4px 12px;
-      color: var(--burgundy);
-      background: transparent;
-      border: 1px solid var(--burgundy);
-      border-radius: 999px;
-      cursor: pointer;
+    @keyframes fall {
+      0% { transform: translate3d(0, -5vh, 0); }
+      50% { transform: translate3d(var(--sway, 20px), 50vh, 0); }
+      100% { transform: translate3d(0, 108vh, 0); }
     }
-
-    .photo p { text-align: center; }
 
     /* ── 서명 ── */
     footer {
@@ -336,12 +415,16 @@
     .reveal { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
     .reveal.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
+      .reveal, .r { opacity: 1; transform: none; transition: none; }
+      .snow, .steam { display: none; }
+      .flash { animation: none; }
+      .swatch i { transform: none; opacity: 1; transition: none; }
       .scroll-hint::after { animation: none; }
     }
     @media (max-width: 360px) {
       .garland { width: 190px; }
-      main { padding-left: 22px; padding-right: 22px; }
+      main { padding-left: 10px; padding-right: 10px; }
+      section { padding-left: 16px; padding-right: 16px; }
     }
   </style>
 </head>
@@ -1305,24 +1388,47 @@
     <main>
       <!-- ───────── 프로그램 ───────── -->
       <section class="reveal" id="program">
-        <h2 class="label en">Program</h2>
-        <p class="label-ko">프로그램</p>
-        <div class="program-start" id="program-start"></div>
+        <!-- 뱅쇼 잔 -->
+        <svg class="icon r" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+          <path class="steam" d="M20 12 c-3 -3 3 -5 0 -9" />
+          <path class="steam" d="M27 12 c-3 -3 3 -5 0 -9" />
+          <path d="M13 16 h22 l-2 14 a9 9 0 0 1 -18 0 z" />
+          <path d="M14.5 22 h19" opacity=".6" />
+          <path d="M24 39 v5 M18 45 h12" />
+          <circle cx="35" cy="17" r="3.2" />
+          <path d="M33 12 l6 -8 M35 13 l6 -8" />
+        </svg>
+        <h2 class="label en r" style="--i:1">Program</h2>
+        <p class="label-ko r" style="--i:2">프로그램</p>
+        <div class="program-start r" id="program-start" style="--i:3"></div>
         <ul class="program" id="program-list"></ul>
       </section>
 
+      <div class="divider" aria-hidden="true"><svg viewBox="0 0 120 34"><path d="M2 17 H34 M86 17 H118" stroke="#a8874f" stroke-width=".8"/>
+          <g stroke="#3f5a44" stroke-width="1.1" stroke-linecap="round"><path d="M28 17 H92" stroke="#4a3426" stroke-width=".9"/><path d="M52 17 l-3.9 -5.6"/><path d="M52 17 l-3.9 5.6"/><path d="M47 17 l-3.5 -5.1"/><path d="M47 17 l-3.5 5.1"/><path d="M42 17 l-3.2 -4.6"/><path d="M42 17 l-3.2 4.6"/><path d="M37 17 l-2.9 -4.2"/><path d="M37 17 l-2.9 4.2"/><path d="M32 17 l-2.5 -3.7"/><path d="M32 17 l-2.5 3.7"/><path d="M27 17 l-2.2 -3.2"/><path d="M27 17 l-2.2 3.2"/><path d="M22 17 l-1.9 -2.7"/><path d="M22 17 l-1.9 2.7"/><path d="M68 17 l3.9 -5.6"/><path d="M68 17 l3.9 5.6"/><path d="M73 17 l3.5 -5.1"/><path d="M73 17 l3.5 5.1"/><path d="M78 17 l3.2 -4.6"/><path d="M78 17 l3.2 4.6"/><path d="M83 17 l2.9 -4.2"/><path d="M83 17 l2.9 4.2"/><path d="M88 17 l2.5 -3.7"/><path d="M88 17 l2.5 3.7"/><path d="M93 17 l2.2 -3.2"/><path d="M93 17 l2.2 3.2"/><path d="M98 17 l1.9 -2.7"/><path d="M98 17 l1.9 2.7"/></g>
+          <circle cx="60" cy="17" r="5" fill="url(#bauble)"/><circle cx="60" cy="17" r="5" fill="none" stroke="#7d6233" stroke-width=".5"/></svg></div>
+
       <!-- ───────── 오시는 길 ───────── -->
       <section class="reveal" id="location">
-        <h2 class="label en">Location</h2>
-        <p class="label-ko">오시는 길</p>
-        <h3 class="venue-name en">Twil Coffee&amp;Wine</h3>
-        <p>
+        <!-- 랜턴 -->
+        <svg class="icon r" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 2 v4 M20 6 h8" />
+          <path d="M17 10 h14 l-2 -4 h-10 z" />
+          <path d="M16 10 h16 v26 h-16 z" />
+          <path d="M14 36 h20 l-2 5 h-16 z" />
+          <path d="M24 10 v26" opacity=".35" />
+          <path class="flash" d="M24 18 c3 4 3 8 0 11 c-3 -3 -3 -7 0 -11 z" fill="currentColor" opacity=".55" />
+        </svg>
+        <h2 class="label en r" style="--i:1">Location</h2>
+        <p class="label-ko r" style="--i:2">오시는 길</p>
+        <h3 class="venue-name en r" style="--i:3">Twil Coffee&amp;Wine</h3>
+        <p class="r" style="--i:4">
           서울 용산구 서빙고로73길 7, 1층<br />
           <span class="small">서빙고역 1번 출구에서 770m</span>
         </p>
-        <a class="btn" id="venue-map" href="#" target="_blank" rel="noopener">행사장 지도 보기</a>
+        <a class="btn r" style="--i:5" id="venue-map" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 15 C4 10 3 8 3 6 a5 5 0 0 1 10 0 c0 2 -1 4 -5 9 z"/><circle cx="8" cy="6" r="1.8"/></svg>행사장 지도 보기</a>
 
-        <div class="parking">
+        <div class="parking r" style="--i:6">
           <p class="strong">주차 안내</p>
           <p>
             주차는 행사장에 1대 가능해요.<br />
@@ -1330,54 +1436,95 @@
             돈까스잔치 동빙고점 앞에<br />
             무료 주차가 가능해요.
           </p>
-          <a class="btn" id="parking-map" href="#" target="_blank" rel="noopener">오후 9시 이후 주차 위치</a>
+          <a class="btn ghost" id="parking-map" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2.5"/><path d="M6 12 V4.5 h2.6 a2.2 2.2 0 0 1 0 4.4 H6"/></svg>오후 9시 이후 주차 위치</a>
         </div>
       </section>
 
+      <div class="divider" aria-hidden="true"><svg viewBox="0 0 120 34"><path d="M2 17 H34 M86 17 H118" stroke="#a8874f" stroke-width=".8"/>
+          <g stroke="#3f5a44" stroke-width="1.1" stroke-linecap="round"><path d="M28 17 H92" stroke="#4a3426" stroke-width=".9"/><path d="M52 17 l-3.9 -5.6"/><path d="M52 17 l-3.9 5.6"/><path d="M47 17 l-3.5 -5.1"/><path d="M47 17 l-3.5 5.1"/><path d="M42 17 l-3.2 -4.6"/><path d="M42 17 l-3.2 4.6"/><path d="M37 17 l-2.9 -4.2"/><path d="M37 17 l-2.9 4.2"/><path d="M32 17 l-2.5 -3.7"/><path d="M32 17 l-2.5 3.7"/><path d="M27 17 l-2.2 -3.2"/><path d="M27 17 l-2.2 3.2"/><path d="M22 17 l-1.9 -2.7"/><path d="M22 17 l-1.9 2.7"/><path d="M68 17 l3.9 -5.6"/><path d="M68 17 l3.9 5.6"/><path d="M73 17 l3.5 -5.1"/><path d="M73 17 l3.5 5.1"/><path d="M78 17 l3.2 -4.6"/><path d="M78 17 l3.2 4.6"/><path d="M83 17 l2.9 -4.2"/><path d="M83 17 l2.9 4.2"/><path d="M88 17 l2.5 -3.7"/><path d="M88 17 l2.5 3.7"/><path d="M93 17 l2.2 -3.2"/><path d="M93 17 l2.2 3.2"/><path d="M98 17 l1.9 -2.7"/><path d="M98 17 l1.9 2.7"/></g>
+          <circle cx="60" cy="17" r="5" fill="url(#bauble)"/><circle cx="60" cy="17" r="5" fill="none" stroke="#7d6233" stroke-width=".5"/></svg></div>
+
       <!-- ───────── 드레스 코드 ───────── -->
       <section class="reveal" id="dresscode">
-        <h2 class="label en">Dress Code</h2>
-        <p class="label-ko">드레스 코드</p>
-        <p class="dress-title en">Black &amp; White,<br /><em>a Touch of Red</em></p>
-        <p>
+        <!-- 보타이 -->
+        <svg class="icon r" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 20 L5 12 Q2 24 5 36 L20 28 z" />
+          <path d="M28 20 L43 12 Q46 24 43 36 L28 28 z" />
+          <rect x="20" y="19" width="8" height="10" rx="2" />
+          <path d="M9 17 q-1 7 0 14 M39 17 q1 7 0 14" opacity=".45" />
+        </svg>
+        <h2 class="label en r" style="--i:1">Dress Code</h2>
+        <p class="label-ko r" style="--i:2">드레스 코드</p>
+        <p class="dress-title en r" style="--i:3">Black &amp; White,<br /><em>a Touch of Red</em></p>
+        <div class="swatches" aria-hidden="true">
+          <span class="swatch black"><i></i>black</span>
+          <span class="swatch white"><i></i>white</span>
+          <span class="swatch red"><i></i>a touch</span>
+        </div>
+        <p class="r" style="--i:5">
           블랙과 화이트에 레드 포인트 하나.<br />
-          살짝 섹시하게, 우아하게, 혹은 고급스럽게.<br />
+          살짝 섹시하게, 우아하게,<br />
+          혹은 고급스럽게.<br />
           분위기는 각자의 취향대로!
         </p>
-        <p class="small">립이나 양말처럼 슬쩍 보이는 레드도 좋아요.</p>
+        <p class="small r" style="--i:6">립이나 양말처럼 슬쩍 보이는 레드도 좋아요.</p>
       </section>
+
+      <div class="divider" aria-hidden="true"><svg viewBox="0 0 120 34"><path d="M2 17 H34 M86 17 H118" stroke="#a8874f" stroke-width=".8"/>
+          <g stroke="#3f5a44" stroke-width="1.1" stroke-linecap="round"><path d="M28 17 H92" stroke="#4a3426" stroke-width=".9"/><path d="M52 17 l-3.9 -5.6"/><path d="M52 17 l-3.9 5.6"/><path d="M47 17 l-3.5 -5.1"/><path d="M47 17 l-3.5 5.1"/><path d="M42 17 l-3.2 -4.6"/><path d="M42 17 l-3.2 4.6"/><path d="M37 17 l-2.9 -4.2"/><path d="M37 17 l-2.9 4.2"/><path d="M32 17 l-2.5 -3.7"/><path d="M32 17 l-2.5 3.7"/><path d="M27 17 l-2.2 -3.2"/><path d="M27 17 l-2.2 3.2"/><path d="M22 17 l-1.9 -2.7"/><path d="M22 17 l-1.9 2.7"/><path d="M68 17 l3.9 -5.6"/><path d="M68 17 l3.9 5.6"/><path d="M73 17 l3.5 -5.1"/><path d="M73 17 l3.5 5.1"/><path d="M78 17 l3.2 -4.6"/><path d="M78 17 l3.2 4.6"/><path d="M83 17 l2.9 -4.2"/><path d="M83 17 l2.9 4.2"/><path d="M88 17 l2.5 -3.7"/><path d="M88 17 l2.5 3.7"/><path d="M93 17 l2.2 -3.2"/><path d="M93 17 l2.2 3.2"/><path d="M98 17 l1.9 -2.7"/><path d="M98 17 l1.9 2.7"/></g>
+          <circle cx="60" cy="17" r="5" fill="url(#bauble)"/><circle cx="60" cy="17" r="5" fill="none" stroke="#7d6233" stroke-width=".5"/></svg></div>
 
       <!-- ───────── 참가비 ───────── -->
       <section class="reveal" id="fee">
-        <h2 class="label en">Contribution</h2>
-        <p class="label-ko">참가비</p>
-        <p class="fee">1인 70,000원 <span class="small">· 계좌이체</span></p>
-        <div class="account">
-          <div class="small"><span id="bank-name"></span> · 예금주 <span id="account-holder"></span></div>
-          <div class="account-row">
-            <span class="num" id="account-number"></span>
-            <button class="copy" id="copy-account" type="button">복사</button>
+        <!-- 선물 상자 -->
+        <svg class="icon r" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8" y="18" width="32" height="8" />
+          <rect x="10" y="26" width="28" height="18" />
+          <path d="M24 18 v26" />
+          <path d="M24 18 c-4 -8 -14 -10 -13 -4 c1 4 9 4 13 4 z" />
+          <path d="M24 18 c4 -8 14 -10 13 -4 c-1 4 -9 4 -13 4 z" />
+        </svg>
+        <h2 class="label en r" style="--i:1">Contribution</h2>
+        <p class="label-ko r" style="--i:2">참가비</p>
+        <div class="ticket r" style="--i:3">
+          <p class="fee"><b>70,000</b><span>원</span></p>
+          <p class="fee-sub">1인 · 계좌이체</p>
+          <hr />
+          <div class="account">
+            <div class="small"><span id="bank-name"></span> · 예금주 <span id="account-holder"></span></div>
+            <div class="account-row">
+              <span class="num" id="account-number"></span>
+              <button class="copy" id="copy-account" type="button">복사</button>
+            </div>
           </div>
         </div>
       </section>
 
+      <div class="divider" aria-hidden="true"><svg viewBox="0 0 120 34"><path d="M2 17 H34 M86 17 H118" stroke="#a8874f" stroke-width=".8"/>
+          <g stroke="#3f5a44" stroke-width="1.1" stroke-linecap="round"><path d="M28 17 H92" stroke="#4a3426" stroke-width=".9"/><path d="M52 17 l-3.9 -5.6"/><path d="M52 17 l-3.9 5.6"/><path d="M47 17 l-3.5 -5.1"/><path d="M47 17 l-3.5 5.1"/><path d="M42 17 l-3.2 -4.6"/><path d="M42 17 l-3.2 4.6"/><path d="M37 17 l-2.9 -4.2"/><path d="M37 17 l-2.9 4.2"/><path d="M32 17 l-2.5 -3.7"/><path d="M32 17 l-2.5 3.7"/><path d="M27 17 l-2.2 -3.2"/><path d="M27 17 l-2.2 3.2"/><path d="M22 17 l-1.9 -2.7"/><path d="M22 17 l-1.9 2.7"/><path d="M68 17 l3.9 -5.6"/><path d="M68 17 l3.9 5.6"/><path d="M73 17 l3.5 -5.1"/><path d="M73 17 l3.5 5.1"/><path d="M78 17 l3.2 -4.6"/><path d="M78 17 l3.2 4.6"/><path d="M83 17 l2.9 -4.2"/><path d="M83 17 l2.9 4.2"/><path d="M88 17 l2.5 -3.7"/><path d="M88 17 l2.5 3.7"/><path d="M93 17 l2.2 -3.2"/><path d="M93 17 l2.2 3.2"/><path d="M98 17 l1.9 -2.7"/><path d="M98 17 l1.9 2.7"/></g>
+          <circle cx="60" cy="17" r="5" fill="url(#bauble)"/><circle cx="60" cy="17" r="5" fill="none" stroke="#7d6233" stroke-width=".5"/></svg></div>
+
       <!-- ───────── 사진 촬영 안내 ───────── -->
       <section class="reveal photo" id="photo">
-        <h2 class="label en">Photographs</h2>
-        <p class="label-ko">사진 촬영 안내</p>
-        <p>
+        <!-- 클래식 카메라 -->
+        <svg class="icon r" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 16 h9 l3 -5 h12 l3 5 h9 v24 h-36 z" />
+          <circle cx="24" cy="27" r="8" />
+          <circle cx="24" cy="27" r="4.5" opacity=".6" />
+          <path d="M9 13 v3" />
+          <path class="flash" d="M38 4 l1 3.5 l3.5 1 l-3.5 1 l-1 3.5 l-1 -3.5 l-3.5 -1 l3.5 -1 z" fill="currentColor" stroke="none" />
+        </svg>
+        <h2 class="label en r" style="--i:1">Photographs</h2>
+        <p class="label-ko r" style="--i:2">사진 촬영 안내</p>
+        <p class="r" style="--i:3">
           함께한 저녁을 추억으로 남기기 위해<br />
           사진을 찍을 예정이에요.
         </p>
-        <p>
-          포토타임 참여는 자유이고,<br />
-          촬영을 원하지 않으시면 편하게 알려주세요.
-        </p>
-        <p>
-          사진 촬영과 Nara’s Home 인스타그램<br />
-          게시 여부는 각각 선택할 수 있어요.
-        </p>
-        <p class="small">어떤 선택을 하셔도 행사 참여에는 영향이 없어요.</p>
+        <ul class="photo-notes">
+          <li class="r" style="--i:4"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 L5.7 4.3 L10 5 L5.7 5.7 L5 10 L4.3 5.7 L0 5 L4.3 4.3 Z" fill="currentColor"/></svg>포토타임 참여는 자유이고, 촬영을 원하지 않으시면 편하게 알려주세요.</li>
+          <li class="r" style="--i:5"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 L5.7 4.3 L10 5 L5.7 5.7 L5 10 L4.3 5.7 L0 5 L4.3 4.3 Z" fill="currentColor"/></svg>사진 촬영과 Nara’s Home 인스타그램 게시 여부는 각각 선택할 수 있어요.</li>
+          <li class="r" style="--i:6"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 L5.7 4.3 L10 5 L5.7 5.7 L5 10 L4.3 5.7 L0 5 L4.3 4.3 Z" fill="currentColor"/></svg>어떤 선택을 하셔도 행사 참여에는 영향이 없어요.</li>
+        </ul>
         <a class="btn" id="photo-consent" href="#" target="_blank" rel="noopener" hidden>사진 동의 여부 알려주기</a>
       </section>
     </main>
@@ -1399,10 +1546,20 @@
       var $ = function (id) { return document.getElementById(id); };
 
       // 프로그램
-      $("program-start").textContent = C.programStart || "";
+      var ps = $("program-start");
+      var m = (C.programStart || "").match(/^(.*?\d+시)\s*(.*)$/);
+      if (m) {
+        var b1 = document.createElement("b"); b1.textContent = m[1];
+        var s1 = document.createElement("span"); s1.textContent = m[2];
+        ps.appendChild(b1); ps.appendChild(s1);
+      } else { ps.textContent = C.programStart || ""; }
+      var DOT = '<svg class="dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#f8efdc" stroke="#a8874f" stroke-width=".9"/><circle cx="12" cy="12" r="3.2" fill="url(#bauble)"/></svg>';
       var list = $("program-list");
-      (C.program || []).forEach(function (item) {
+      (C.program || []).forEach(function (item, idx) {
         var li = document.createElement("li");
+        li.className = "r";
+        li.style.setProperty("--i", 4 + idx);
+        li.innerHTML = DOT;
         if (item.time) {
           var t = document.createElement("span");
           t.className = "t";
@@ -1474,14 +1631,34 @@
       }
       $("copy-account").addEventListener("click", function () {
         var text = C.accountNumber || "";
-        var done = function () { toast("계좌번호를 복사했어요"); };
-        var fail = function () { toast(fallbackCopy(text) ? "계좌번호를 복사했어요" : "길게 눌러 복사해 주세요"); };
+        var btn = this;
+        var done = function () { toast("계좌번호를 복사했어요"); btn.classList.add("done"); btn.textContent = "복사됨"; setTimeout(function () { btn.classList.remove("done"); btn.textContent = "복사"; }, 2000); };
+        var fail = function () { if (fallbackCopy(text)) { done(); } else { toast("길게 눌러 복사해 주세요"); } };
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard.writeText(text).then(done, fail);
         } else {
           fail();
         }
       });
+
+      // 은은하게 내리는 눈
+      if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        var snow = document.createElement("div");
+        snow.className = "snow";
+        snow.setAttribute("aria-hidden", "true");
+        for (var k = 0; k < 26; k++) {
+          var f = document.createElement("i");
+          var size = 3 + Math.random() * 5;
+          f.style.left = (Math.random() * 100) + "%";
+          f.style.width = f.style.height = size + "px";
+          f.style.opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+          f.style.animationDuration = (11 + Math.random() * 12) + "s";
+          f.style.animationDelay = (-Math.random() * 22) + "s";
+          f.style.setProperty("--sway", ((Math.random() * 50) - 25) + "px");
+          snow.appendChild(f);
+        }
+        document.body.appendChild(snow);
+      }
 
       // 스크롤하면 부드럽게 나타나기
       var items = document.querySelectorAll(".reveal");
@@ -1490,7 +1667,7 @@
           entries.forEach(function (e) {
             if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
           });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
         items.forEach(function (el) { io.observe(el); });
       } else {
         items.forEach(function (el) { el.classList.add("in"); });
